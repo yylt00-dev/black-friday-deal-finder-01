@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = join(here, 'app');
-const port = Number(process.argv[process.argv.indexOf('--port') + 1] ?? 8080) || 8080;
+// Read --port only when the flag is actually present: argv[0] is the node
+// binary, so indexing it when the flag is absent parses a path as a port.
+const portFlag = process.argv.indexOf('--port');
+const port = (portFlag >= 0 ? Number(process.argv[portFlag + 1]) : NaN) || 8080;
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
